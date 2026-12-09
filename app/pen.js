@@ -23,7 +23,7 @@
     try { return (d.location.hash || '') + '|' + (d.body.innerText || '').replace(/\s+/g, ' ').slice(0, 90); } catch (e) { return ''; }
   }
 
-  /* 钻到最里面那个同源文档：wrapper -> 签名页(gate) -> 应用(srcdoc) */
+  /* 钻到最里面那个"有内容"的同源文档：wrapper -> 签名页(gate) -> 应用(srcdoc) */
   function deepest() {
     var doc = null;
     try { doc = ifr.contentDocument; } catch (e) { return null; }
@@ -33,6 +33,7 @@
       var nd = null;
       try { nd = f.contentDocument || (f.contentWindow && f.contentWindow.document); } catch (e) { break; }
       if (!nd || !nd.body) break;
+      if (nd.getElementsByTagName('*').length < 20) break;   /* 空壳/辅助 iframe，停在上一层 */
       doc = nd;
     }
     return doc;
