@@ -88,14 +88,37 @@
     return n;
   }
 
+  /* 笔点到的那个"词/字"的范围：一碰就有，不用拖 */
+  function wordRangeAt(x, y) {
+    var r = caretRange(x, y);
+    if (!r) return null;
+    var n = r.startContainer;
+    if (!n || n.nodeType !== 3) return r;          /* 落在元素上，先按原始 caret 处理 */
+    var t = n.nodeValue || '', i = r.startOffset;
+    var isWord = function (ch) { return /[A-Za-z0-9'’\-]/.test(ch); };
+    var s = i, e = i;
+    if (!isWord(t.charAt(i)) && i > 0 && isWord(t.charAt(i - 1))) { s = i - 1; e = i; }
+    while (s > 0 && isWord(t.charAt(s - 1))) s--;
+    while (e < t.length && isWord(t.charAt(e))) e++;
+    if (e <= s) {                                    /* 中文/标点：取光标前后各一个字 */
+      s = Math.max(0, i - 1); e = Math.min(t.length, i + 1);
+      if (e <= s) return r;
+    }
+    var rr = d.createRange();
+    rr.setStart(n, s); rr.setEnd(n, e);
+    return rr;
+  }
+
   function onDown(e) {
     if (e.pointerType !== 'pen') return;            /* 手指：完全放行，交给原页面滚动/翻页 */
+    var tg = e.target;
+    if (tg && tg.closest && tg.closest('button,input,textarea,select,label,a,[role="button"],[contenteditable]')) return;  /* 按钮/选项：笔照常点 */
     dragged = false;
-    var r = caretRange(e.clientX, e.clientY);
+    var r = wordRangeAt(e.clientX, e.clientY);
     if (!r) return;
     startRange = r;
     var sel = d.getSelection();
-    sel.removeAllRanges(); sel.addRange(r);
+    sel.removeAllRanges(); sel.addRange(r);         /* 一落笔就出选区，抬手才变黄 */
     e.preventDefault(); e.stopPropagation();
   }
 
@@ -121,11 +144,17 @@
     if (!startRange) return;
     startRange = null;
     var got = rectsOfSelection();
-    if (got && dragged) {
+    if (got) {                                       /* 点一下也算，不再要求拖动 */
       var item = { k: pageKey(), t: Date.now(), text: got.text, rects: got.rects };
       var list = store(); list.push(item); save(list);
       draw(item);
       toast('已高亮');
+      /* 吞掉紧接着的 click，防止笔一碰顺手把原文里的东西点开 */
+      var killClick = function (ev) {
+        ev.stopPropagation(); ev.preventDefault();
+        d.removeEventListener('click', killClick, true);
+      };
+      d.addEventListener('click', killClick, true);
     }
     var sel = d.getSelection();
     if (sel) sel.removeAllRanges();
