@@ -109,8 +109,19 @@
     return rr;
   }
 
+  /* 只有在"做题界面"里才允许高亮：首页/练习列表不碰 */
+  function inRunner() {
+    if (!d) return false;
+    var r = d.querySelector('section.runner');
+    if (!r) return false;
+    if (r.hasAttribute('hidden')) return false;
+    var rect = r.getBoundingClientRect();
+    return rect.height > 100 && rect.width > 100;
+  }
+
   function onDown(e) {
     if (e.pointerType !== 'pen') return;            /* 手指：完全放行，交给原页面滚动/翻页 */
+    if (!inRunner()) { toast('高亮只在做题页生效'); return; }
     var tg = e.target;
     if (tg && tg.closest && tg.closest('button,input,textarea,select,label,a,[role="button"],[contenteditable]')) return;  /* 按钮/选项：笔照常点 */
     dragged = false;
@@ -165,13 +176,13 @@
   function attach() {
     mid = null;
     try { mid = ifr.contentDocument; } catch (e) { mid = null; }
-    if (!mid || !mid.body) { setTimeout(attach, 700); return; }
+    if (!mid || !mid.body) return;
     var gate = mid.getElementById('zyz-integrity-gate');
     var view = gate && gate.getAttribute('data-zyz-integrity-view');
-    if (view !== 'ready') { setTimeout(attach, 800); return; }
+    if (view !== 'ready') return;
     var inner = deepest();
-    if (!inner || !inner.body) { setTimeout(attach, 800); return; }
-    if (inner === d) return;
+    if (!inner || !inner.body) return;
+    if (inner === d && d.isConnected) return;
     d = inner;
     d.addEventListener('pointerdown', onDown, true);
     d.addEventListener('pointermove', onMove, true);
@@ -182,12 +193,15 @@
       'background:rgba(255,205,60,.38);box-shadow:inset 0 -1px 0 rgba(255,170,40,.55)}' +
       '::selection{background:rgba(120,90,160,.22)}';
     (d.head || d.documentElement).appendChild(st);
-    var n = restore();
-    toast(n ? ('笔＝高亮（' + n + ' 处已高亮）') : '笔＝高亮，手指＝翻页');
+    if (inRunner()) {
+      var n = restore();
+      if (n) toast('笔＝高亮（' + n + ' 处已高亮）');
+    }
   }
 
   ifr.addEventListener('load', function () { setTimeout(attach, 500); });
-  setTimeout(attach, 1500);
+  setTimeout(attach, 1200);
+  setInterval(attach, 2500);            /* 页面切换/重渲染后自动重新接管 */
 
   window.zyzPen = {
     info: function () {
