@@ -4,12 +4,12 @@
 <key>PayloadContent</key><array>
 <dict>
 <key>PayloadType</key><string>com.apple.webClip.managed</string>
-<key>PayloadIdentifier</key><string>zyz.reading.webclip.22B5EF7F-F1F8-4E68-9D59-834852ACF1CF</string>
-<key>PayloadUUID</key><string>22B5EF7F-F1F8-4E68-9D59-834852ACF1CF</string>
+<key>PayloadIdentifier</key><string>zyz.reading.webclip.B4A80481-3FE7-4824-B685-BFB222863C71</string>
+<key>PayloadUUID</key><string>B4A80481-3FE7-4824-B685-BFB222863C71</string>
 <key>PayloadVersion</key><integer>1</integer>
 <key>PayloadDisplayName</key><string>PASSAGE by ZYZ</string>
 <key>Label</key><string>PASSAGE</string>
-<key>URL</key><string>https://myuan-x.github.io/passage-zyz/</string>
+<key>URL</key><string>https://myuan-x.github.io/passage-zyz/app/</string>
 <key>Icon</key><data>
 iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAAAXNSR0IArs4c6QAAAARnQU1BAACx
 jwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAABthSURBVHhe7d3tj+Vlfcfx+b/6xEc+qEkTWqMk
@@ -143,9 +143,9 @@ AABAQgIAABISAACQkAAAgIQEAAAkJAAAIKH/BYKrn9XlzqwSAAAAAElFTkSuQmCC
 </dict>
 </array>
 <key>PayloadDisplayName</key><string>PASSAGE by ZYZ（主屏幕 App）</string>
-<key>PayloadIdentifier</key><string>zyz.reading.app.F529394F-3E92-4166-8FEF-A9B65CCCCED4</string>
+<key>PayloadIdentifier</key><string>zyz.reading.app.B6D664D4-9061-4385-BAA2-678E71D6C443</string>
 <key>PayloadRemovalDisallowed</key><false/>
 <key>PayloadType</key><string>Configuration</string>
-<key>PayloadUUID</key><string>F529394F-3E92-4166-8FEF-A9B65CCCCED4</string>
+<key>PayloadUUID</key><string>B6D664D4-9061-4385-BAA2-678E71D6C443</string>
 <key>PayloadVersion</key><integer>1</integer>
 </dict></plist>
