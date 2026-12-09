@@ -163,7 +163,7 @@
   window.zyzPen = {
     info: function () {
       return JSON.stringify({
-        inner: !!d, mid: !!mid,
+        inner: !!d, mid: !!mid, elems: d ? d.getElementsByTagName("*").length : 0,
         view: mid ? (function () { var g = mid.getElementById('zyz-integrity-gate'); return g ? g.getAttribute('data-zyz-integrity-view') : null; })() : null,
         marks: d ? d.querySelectorAll('img.zyz-pen-hl').length : 0,
         saved: store().length,
